@@ -1,0 +1,17 @@
+# 大模型应用第一个项目依赖包
+
+# Web框架
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# OpenAI SDK（用于调用阿里云兼容模式）
+openai>=1.0.0
+python-dotenv==1.0.0
+
+# 可选：直接使用DashScope SDK
+# dashscope==1.18.0
+
+# 可选：用于后续扩展
+# langchain==0.0.350
+# chromadb==0.4.22
+# pypdf==3.17.4

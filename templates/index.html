@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能聊天助手 - 大模型应用第一个项目</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>智能聊天助手</h1>
+            </div>
+            <div class="subtitle">大模型应用开发 - 第一个项目</div>
+            <div class="status">
+                <span id="api-status" class="status-badge">检查API状态...</span>
+                <button id="clear-btn" class="btn-secondary">
+                    <i class="fas fa-trash"></i> 清空对话
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chat-container">
+                <div class="chat-history" id="chat-history">
+                    <!-- 对话历史会动态加载到这里 -->
+                    <div class="message system">
+                        <div class="avatar">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="sender">系统</span>
+                                <span class="time">刚刚</span>
+                            </div>
+                            <div class="message-text">
+                                欢迎使用智能聊天助手！这是你的第一个大模型应用项目。输入消息开始对话吧！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div class="input-container">
+                        <textarea 
+                            id="message-input" 
+                            placeholder="输入你的消息... (按Shift+Enter换行，按Enter发送)"
+                            rows="1"
+                        ></textarea>
+                        <div class="input-actions">
+                            <div class="settings">
+                                <div class="setting-item">
+                                    <label for="temperature">温度:</label>
+                                    <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.7">
+                                    <span id="temp-value">0.7</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="max-tokens">最大长度:</label>
+                                    <select id="max-tokens">
+                                        <option value="500">500</option>
+                                        <option value="1000" selected>1000</option>
+                                        <option value="2000">2000</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button id="send-btn" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> 发送
+                            </button>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <p><i class="fas fa-lightbulb"></i> <strong>学习提示：</strong></p>
+                        <ul>
+                            <li>这是你的第一个大模型应用项目，后续可以添加更多功能</li>
+                            <li>查看控制台了解API调用过程</li>
+                            <li>尝试修改代码，添加新的功能特性</li>
+                            <li>部署到服务器，让其他人也能使用</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-card">
+                    <h3><i class="fas fa-code"></i> 项目信息</h3>
+                    <div class="info-content">
+                        <p><strong>技术栈：</strong></p>
+                        <ul>
+                            <li>后端：FastAPI + Python</li>
+                            <li>前端：HTML/CSS/JavaScript</li>
+                            <li>AI：OpenAI API</li>
+                        </ul>
+                        <p><strong>学习目标：</strong></p>
+                        <ul>
+                            <li>掌握API调用流程</li>
+                            <li>理解对话状态管理</li>
+                            <li>学习Web应用开发基础</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-tasks"></i> 下一步计划</h3>
+                    <div class="info-content">
+                        <ol>
+                            <li>添加用户身份验证</li>
+                            <li>实现文件上传功能</li>
+                            <li>添加语音输入/输出</li>
+                            <li>集成其他AI模型</li>
+                            <li>部署到云服务器</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-line"></i> API状态</h3>
+                    <div class="info-content">
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="stat-label">对话次数:</span>
+                                <span id="message-count">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Token使用:</span>
+                                <span id="token-count">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">响应时间:</span>
+                                <span id="response-time">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 大模型应用学习项目 | 这是学习路线中的第一个项目</p>
+            <p class="footer-links">
+                <a href="#" onclick="showApiDocs()"><i class="fas fa-book"></i> API文档</a>
+                <a href="#" onclick="showSourceCode()"><i class="fas fa-code-branch"></i> 查看源码</a>
+                <a href="#" onclick="showLearningPath()"><i class="fas fa-road"></i> 学习路线</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
